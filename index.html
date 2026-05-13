@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Nexora.Inc | Official Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cyan: #00f2ff;
+      --bg-deep: #050505;
+      --glass: rgba(255, 255, 255, 0.03);
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-deep);
+      color: #e0e0e0;
+      font-family: 'JetBrains Mono', monospace;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* --- PRELOADER --- */
+    #preloader {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: var(--bg-deep);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s ease;
+    }
+
+    .n-pulse {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(4rem, 15vw, 8rem);
+      font-weight: 700;
+      color: var(--cyan);
+      animation: pulse3D 2s infinite ease-in-out;
+      text-shadow: 0 0 20px rgba(0, 242, 255, 0.6);
+    }
+
+    @keyframes pulse3D {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.1); filter: brightness(1.5) blur(2px); }
+    }
+
+    /* --- ANIMATIONS --- */
+    .fade-slow { animation: fadeIn 2.5s ease forwards; opacity: 0; }
+    .slide-up { animation: slideUp 1.2s ease-out forwards; opacity: 0; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* --- LAYOUT --- */
+    header {
+      height: 50vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-img {
+      width: 100%; height: 100%;
+      background: url('assets/capa.png') center/cover no-repeat; 
+      filter: brightness(0.3);
+    }
+
+    .hero-text { position: absolute; text-align: center; width: 90%; }
+    .hero-text h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 8vw, 4rem);
+      letter-spacing: clamp(5px, 2vw, 10px);
+      margin: 0;
+    }
+
+    .main-container {
+      max-width: 900px;
+      margin: -40px auto 60px;
+      padding: 30px;
+      background: rgba(5, 5, 5, 0.95);
+      border-top: 2px solid var(--cyan);
+      position: relative;
+      z-index: 10;
+      flex: 1;
+    }
+
+    .big-paragraph {
+      font-size: clamp(0.9rem, 4vw, 1.1rem);
+      line-height: 1.6;
+      text-align: justify;
+      margin-bottom: 30px;
+      color: #aaa;
+    }
+
+    .btn-discord {
+      display: inline-block;
+      padding: 12px 30px;
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      text-decoration: none;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      transition: 0.4s;
+      margin-bottom: 50px;
+    }
+
+    .btn-discord:hover { background: var(--cyan); color: black; box-shadow: 0 0 15px var(--cyan); }
+
+    /* --- FOUNDERS --- */
+    .founders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .founder-card {
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 20px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .founder-card:hover { border-color: var(--cyan); transform: translateY(-5px); }
+
+    .founder-photo {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      margin: 0 auto 15px;
+      border: 2px solid var(--cyan);
+      overflow: hidden;
+    }
+    .founder-photo img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .founder-card h3 { font-family: 'Orbitron', sans-serif; color: var(--cyan); font-size: 1.1rem; margin: 10px 0; }
+    .founder-card p { font-size: 0.85rem; color: #888; }
+
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #444;
+      font-size: 0.8rem;
+    }
+
+    /* --- MOBILE --- */
+    @media (max-width: 600px) {
+      .main-container { margin: -20px 15px 40px; padding: 20px; }
+      header { height: 40vh; }
+      .big-paragraph { text-align: left; }
+    }
+
+    .content-hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div id="preloader">
+    <div class="n-pulse">N</div>
+  </div>
+
+  <div id="main-content" class="content-hidden">
+    <header class="fade-slow">
+      <div class="hero-img"></div>
+      <div class="hero-text">
+        <h1 class="slide-up">NEXORA.INC</h1>
+      </div>
+    </header>
+
+    <div class="main-container slide-up" style="animation-delay: 0.4s;">
+      <p class="big-paragraph">
+        Nexora Inc. is an organization focused on global technological development, operating from the creation of games on the Roblox platform to open-source projects. Nexora operates as a non-profit organization, funded by direct investments from its founders and partners to support the development of open source initiatives.
+      </p>
+      
+      <center>
+        <a href="https://discord.gg/nWAvUhV6BY" class="btn-discord">Join the official Discord server</a>
+      </center>
+
+      <h2 style="font-family: 'Orbitron'; color: white; border-bottom: 1px solid #222; padding-bottom: 10px; font-size: 1.2rem;">CORE_MANAGEMENT</h2>
+      
+      <div class="founders-grid">
+        <!-- Ghost -->
+        <div class="founder-card">
+          <div class="founder-photo"><img src="https://cdn.discordapp.com/avatars/1448096319372656703/47b28985df3d85e30d9d8e12ddc39a3d.png?size=2048" alt="Ghost"></div>
+          <h3>GHOST</h3>
+          <p>Official voice of Nexora. Specialist in modular systems and software architecture. (34%)</p>
+        </div>
+
+        <!-- Brock -->
+        <div class="founder-card">
+          <div class="founder-photo"><img src="https://cdn.discordapp.com/avatars/1401584038568792326/355e0ad25d5ed2a006f0b68e285eaca6.png?size=2048" alt="Brock"></div>
+          <h3>BROCK</h3>
+          <p>Finance & Creative Project Manager. 3D modeler and specialist in lightweight engines. (33%)</p>
+        </div>
+
+        <!-- Mat/Ntbonito -->
+        <div class="founder-card">
+          <div class="founder-photo"><img src="https://cdn.discordapp.com/avatars/1417863332261527634/f144d54601d01b175dabc5e489cd5440.png?size=2048" alt="Ntbonito"></div>
+          <h3>NTBONITO</h3>
+          <p>Partner. Core specialist in strategic communication and outreach. (33%)</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>© 2026 All rights reserved - Nexora.inc</p>
+    </footer>
+  </div>
+
+  <script>
+    window.onload = () => {
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        const content = document.getElementById('main-content');
+        preloader.style.opacity = '0';
+        setTimeout(() => {
+          preloader.style.display = 'none';
+          content.classList.remove('content-hidden');
+        }, 800);
+      }, 4000);
+    };
+  </script>
+</body>
+</html>
